@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<a class="btn" href="{{url_for('workspace_report',item_id=item.id)}}">← Report overview</a>
+<div class="intro"><small>{{report.topic}}</small><h1>{{label}}</h1></div>
+{% if key=='graph' %}
+<section class="panel"><p>Interactive evidence relationship graph. Select a node to inspect its connections.</p><div id="graph-view" style="overflow:auto"><svg id="research-graph" viewBox="0 0 1000 650" style="width:100%;min-width:600px;max-height:700px" role="img" aria-label="Research knowledge graph"></svg></div><p id="graph-detail">Select a node.</p></section>
+<script type="application/json" id="graph-data">{{report.graph|tojson}}</script><script src="{{url_for('static',filename='graph.js')}}"></script>
+{% elif key=='references' or key=='methodology' %}
+{% for r in report.records %}<section class="panel"><h2>{{r.id}} · {{r.title}}</h2><p>{{r.authors}} {{r.year}} · {{r.scope}}</p>{% if r.url.startswith('https://') %}<a href="{{r.url}}" target="_blank" rel="noopener noreferrer">Source link</a>{% endif %}
+{% if key=='methodology' %}{% for f in r.facts %}<p><b>{{f.field}}</b>: {{f.claim}}</p><blockquote>{{f.quote}}</blockquote>{% else %}<p>No extracted facts.</p>{% endfor %}{% endif %}</section>{% endfor %}
+{% else %}<section class="panel">{% for x in report.synthesis[key] %}<p>{{x.text}}</p>{% if x.test %}<p><b>Test / design:</b> {{x.test}}</p>{% endif %}<p>Evidence: {% for e in x.evidence %}{{e}} {% endfor %}</p>{% else %}<p>No supported output available.</p>{% endfor %}</section>{% endif %}
+<nav class="cards">{% for k,l in sections %}{% if k!=key %}<a class="tool" href="{{url_for('workspace_section',item_id=item.id,section_key=k)}}">{{l}} →</a>{% endif %}{% endfor %}</nav>
+{% endblock %}

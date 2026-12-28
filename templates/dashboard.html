@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero"><div><span class="tag">AUTONOMOUS RESEARCH</span><h1>NEXORITHM Research Agent</h1><p>Discover papers, compare evidence and generate research gaps, hypotheses and experiments in one workflow.</p><a class="btn primary" href="{{ url_for('research_agent') }}">Start Research →</a></div><div class="hero-orb">N</div></section>
+<section class="panel"><h2>Research history</h2><p>Open your saved reports and export them as PDF or DOCX.</p><a class="btn" href="{{ url_for('history') }}">View history</a></section>
+{% endblock %}

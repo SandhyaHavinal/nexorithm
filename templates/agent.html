@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="intro"><small>NEXORITHM · AUTONOMOUS RESEARCH</small><h1>Research Agent</h1><p>Search academic papers and combine them with your uploaded PDFs.</p></div>
+<section class="panel"><h2>Upload research papers</h2><form action="{{url_for('upload')}}" method="post" enctype="multipart/form-data" class="form"><input type="hidden" name="return_to_agent" value="1"><label>Select PDF files<input type="file" name="papers" accept="application/pdf,.pdf" multiple required></label><button class="btn" type="submit">Upload PDFs</button></form></section>
+<section class="panel"><form method="post" class="form" id="agent-form"><label>Research topic<input name="topic" required maxlength="240" value="{{topic}}" placeholder="e.g. AI in healthcare"></label>
+{% if papers %}<h3>Choose uploaded papers (optional)</h3><div class="paper-options">{% for p in papers %}<label><input type="checkbox" name="papers" value="{{p.id}}"> {{p.filename}}</label>{% endfor %}</div>{% endif %}
+<button class="btn primary" type="submit">Start Research</button></form><p id="progress" hidden>Research is running. Please wait.</p><p>Up to 10 sources per run. Online sources use abstracts; uploaded PDFs use sampled text.</p></section>
+<script>document.getElementById('agent-form').addEventListener('submit',function(){document.getElementById('progress').hidden=false;this.querySelector('button').disabled=true;});</script>{% endblock %}

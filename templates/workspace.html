@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="intro"><small>PS13 · AUTONOMOUS RESEARCH</small><h1>Research workspace</h1><p>Choose sources to synthesize evidence across studies. Up to 30 sources per run; process larger libraries in batches.</p></div>
+<section class="panel"><form method="post" class="form"><label>Research topic<input name="topic" required maxlength="240" placeholder="e.g. machine learning for diabetes prediction"></label>
+<h2>Uploaded papers</h2><div class="paper-options">{% for p in papers %}<label><input type="checkbox" name="sources" value="P:{{p.id}}"> {{p.filename}} · PDF text</label>{% else %}<p>Upload PDFs on the dashboard.</p>{% endfor %}</div>
+<h2>Search results</h2><div class="paper-options">{% for p in searches %}<label><input type="checkbox" name="sources" value="S:{{p.id}}" {% if not p.abstract %}disabled{% endif %}> {{p.title}} · {{p.year}} · abstract only</label>{% else %}<p>Find papers using the search module first.</p>{% endfor %}</div>
+<p>Requires Gemini API key. Only selected sources are sent to the model. Long PDFs are sampled; results require expert review.</p><button class="btn primary">Run evidence synthesis ✦</button></form></section>
+{% endblock %}

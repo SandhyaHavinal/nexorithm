@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="intro"><small>RESEARCH REPORT</small><h1>{{report.topic}}</h1><p>Open each section separately to explore the results.</p><a class="btn primary" href="{{url_for('workspace_export',item_id=item.id,fmt='pdf')}}">Download PDF</a> <a class="btn" href="{{url_for('workspace_export',item_id=item.id,fmt='docx')}}">Download DOCX</a></div>
+{% for warning in report.warnings %}<div class="flash error">{{warning}}</div>{% endfor %}
+<div class="cards">{% for key,label in sections %}<a class="tool" href="{{url_for('workspace_section',item_id=item.id,section_key=key)}}"><h3>{{label}}</h3><b>Open section →</b></a>{% endfor %}</div>
+{% endblock %}

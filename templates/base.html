@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}NEXORITHM{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>
+<div class="ambient one"></div><div class="ambient two"></div>
+{% if session.get('user_id') %}<div class="shell"><aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="logo">N</span><span>NEXORITHM<small>RESEARCH INTELLIGENCE</small></span></a>
+<div class="nav-caption">WORKSPACE</div><a class="nav" href="{{ url_for('dashboard') }}">◈ Dashboard</a><a class="nav" href="{{ url_for('research_agent') }}">✦ Research Agent</a><a class="nav" href="{{ url_for('workspace') }}">▦ Evidence Workspace</a><a class="nav" href="{{ url_for('research_chat') }}">▤ Chat with Papers</a><a class="nav" href="{{ url_for('compare_papers') }}">⇄ Compare Papers</a><a class="nav" href="{{ url_for('verify_citations') }}">✓ Citation Check</a><a class="nav" href="{{ url_for('history') }}">◷ Research History</a>
+<div class="side-bottom"><div class="user"><span>{{ session.get('username','U')[0]|upper }}</span><div><b>{{ session.get('username') }}</b><small>Researcher account</small></div></div><a class="nav" href="{{ url_for('logout') }}">↗ Sign out</a></div></aside>
+<main class="main"><header class="topbar"><div><small>INTELLIGENT RESEARCH WORKSPACE</small><b>Welcome, {{ session.get('username') }} ✦</b></div><span class="online">● Gemini workspace</span></header>
+{% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}<footer>NEXORITHM · Transforming Research Questions into Intelligent Discoveries.</footer></main></div>
+{% else %}{% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="flash authflash {{ cat }}">{{ msg }}</div>{% endfor %}{% endwith %}{% block auth %}{% endblock %}{% endif %}
+<script src="{{ url_for('static',filename='app.js') }}"></script></body></html>
