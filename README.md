@@ -1,73 +1,180 @@
-# NEXORITHM — Complete Research Workspace
+# NEXORITHM – Autonomous Research Agent
 
-Flask + SQLite research assistant. Includes paper search, multi-PDF upload, evidence-grounded synthesis, an automatically generated knowledge graph, saved report history, and unified PDF/DOCX exports.
+An AI-powered research assistant designed to simplify academic literature reviews, analyze research papers, identify research gaps, and generate evidence-backed hypotheses.
 
-## Windows setup
-1. Install Python 3.10+ (64-bit).
-2. Extract this ZIP.
-3. Double-click `START_WINDOWS.bat`.
-4. Open `.env` and add your Google Gemini API key (`GEMINI_API_KEY`). The default model is `gemini-3.5-flash-lite`; change `GEMINI_MODEL` if your API account uses a different supported model.
-5. Restart the app and open http://127.0.0.1:5000.
+## Overview
 
-Manual setup:
-```bat
-py -3.10 -m venv .venv
+Conducting academic research involves reading multiple research papers, comparing methodologies, understanding findings, and identifying unexplored areas. These tasks can be time-consuming and difficult to manage manually.
+
+**NEXORITHM** aims to streamline this process through an integrated research workspace. It helps users discover relevant academic literature, analyze uploaded papers, compare studies, verify citation details, and generate research insights.
+
+## Key Features
+
+- **Academic Paper Search:** Discover relevant research papers using academic sources.
+- **PDF Upload and Analysis:** Upload research papers and extract their text for analysis.
+- **AI Research Assistant:** Interact with research papers through an AI-powered interface.
+- **Paper Comparison:** Compare multiple studies based on their methodologies, findings, and limitations.
+- **Citation Verification:** Check citation metadata and verify whether references can be identified.
+- **Research Gap Identification:** Explore limitations and potential gaps in existing research.
+- **Hypothesis Generation:** Generate potential research hypotheses based on analyzed literature.
+- **Knowledge Graph:** Explore relationships between research papers and concepts.
+- **Research Reports:** Organize and export research findings.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend | Python, Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLite |
+| AI Integration | Google Gemini API |
+| Academic Search | OpenAlex, Crossref, Semantic Scholar |
+| PDF Processing | PyMuPDF |
+| Graph Visualization | JavaScript |
+| Report Generation | ReportLab, python-docx |
+
+## Project Structure
+
+```text
+NEXORITHM/
+│
+├── app.py
+├── research_engine.py
+├── test_engine.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+├── START_WINDOWS.bat
+│
+├── static/
+│   ├── app.js
+│   ├── graph.js
+│   └── style.css
+│
+└── templates/
+    ├── agent.html
+    ├── auth.html
+    ├── base.html
+    ├── chatbot.html
+    ├── compare_papers.html
+    ├── dashboard.html
+    ├── detail.html
+    ├── history.html
+    ├── research_chat.html
+    ├── search.html
+    ├── section.html
+    ├── verify_citations.html
+    ├── workspace.html
+    ├── workspace_report.html
+    └── workspace_section.html
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/NEXORITHM.git
+cd NEXORITHM
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the Virtual Environment
+
+**Windows:**
+
+```bash
 .venv\Scripts\activate
-python -m pip install -r requirements.txt
-copy .env.example .env
-python app.py
-```
-Register an account, search papers and/or upload PDFs, then open **Autonomous Research**. Select up to 30 sources in one run. Larger collections should be handled in batches because provider context, request-size and rate limits are finite.
-
-## Complete report
-A successful workspace synthesis is saved in History. The report contains research landscape, comparative findings, possible contradictions, candidate research gaps, testable hypotheses, suggested experiments, quote-checked evidence, references, and a Knowledge Graph. Download the same report as one complete PDF or one complete DOCX. Both export formats are generated from the same report content.
-
-## Knowledge Graph
-Graph nodes include papers, authors, extracted methodologies, datasets, assumptions, findings, limitations, candidate gaps, hypotheses and experiments. Edges represent source/author/evidence relationships. Each extracted fact is retained only when its quote can be found in the supplied text. This quote check confirms presence, not that the claim is interpreted correctly. The graph is an evidence/provenance map, not a causal graph.
-
-## Reliability and limits
-- Gemini requests retry transient 429/503/high-demand failures with exponential delays (up to four attempts).
-- Search providers may rate-limit or become unavailable; results depend on external services and network access.
-- Search records may contain abstracts only. The app labels this scope and must not be treated as full-text analysis.
-- Uploaded PDFs use selectable text extraction. Scanned/image-only PDFs need OCR; OCR is not bundled in this version.
-- PDF extraction and AI context are bounded. Long papers are sampled from beginning, middle and end; this can miss relevant passages.
-- No finite service can process unlimited papers in one request. Use batches; Gemini quotas, context size, machine resources and upload limits apply.
-- Research gaps are candidates, not proof of novelty. References are based on source metadata and are not independently validated against every publisher. Human academic review is required.
-- Keep `.env` private. Never upload API keys. This local development project is not hardened for public deployment; add CSRF protection, HTTPS, rate limiting, backups and security review before hosting publicly.
-
-## Offline tests
-```bat
-python -m unittest -v
-python -m py_compile app.py research_engine.py
 ```
 
-## Academic paper search providers
+### 4. Install Dependencies
 
-Paper discovery now tries providers in this order: Semantic Scholar, OpenAlex, then Crossref. If a provider is rate-limited (429), unavailable (503), times out, or returns no usable records, the app automatically tries the next provider. If a fallback provider supplies results, the search page displays which provider was used. If all providers fail, the error lists the provider-level reasons.
+```bash
+pip install -r requirements.txt
+```
 
-Optional polite-contact settings can be added to `.env`:
+### 5. Configure Environment Variables
+
+Create a `.env` file in the project's root directory and add your Gemini API key:
 
 ```env
-OPENALEX_MAILTO=your-contact-email@example.com
-CROSSREF_MAILTO=your-contact-email@example.com
+GEMINI_API_KEY=your_actual_gemini_api_key
 ```
 
-These are optional; no API keys are required for the default OpenAlex and Crossref public endpoints. Search results are bibliographic records and may contain abstracts only; a listed URL does not guarantee that a full-text PDF is openly available.
+Get an API key from [Google AI Studio](https://aistudio.google.com/).
+
+**Important:** Never upload your `.env` file or expose your API key publicly.
+
+### 6. Run the Application
+
+```bash
+python app.py
+```
+
+Open the following URL in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+## How It Works
+
+1. Start the application and access the research dashboard.
+2. Search for academic papers or upload research PDFs.
+3. Analyze the selected papers using the research assistant.
+4. Compare research methodologies, findings, and limitations.
+5. Verify citation information.
+6. Identify potential research gaps.
+7. Generate research hypotheses based on the available literature.
+8. Organize the results into research reports.
+
+## Configuration
+
+The project uses environment variables for API configuration.
+
+| Variable | Description |
+|---|---|
+| `GEMINI_API_KEY` | API key for Google Gemini integration |
+
+Keep credentials private and use `.env.example` as a template for other developers.
+
+## Testing
+
+Run the available test file using:
+
+```bash
+python test_engine.py
+```
+
+## Limitations
+
+- AI-generated research insights may require manual academic verification.
+- Citation metadata availability depends on external academic services.
+- Search results depend on the coverage and availability of external APIs.
+- Generated hypotheses are suggestions and should be evaluated through further research.
+- Citation metadata checks do not guarantee that a cited claim is accurately supported by its source.
+
+## Future Enhancements
+
+- More academic database integrations.
+- Improved research paper recommendation.
+- Advanced research gap detection.
+- Enhanced knowledge graph visualization.
+- More detailed methodology and result comparisons.
+- Improved evaluation of generated hypotheses.
+
+## Project Objective
+
+NEXORITHM aims to make academic research more organized and accessible by bringing literature discovery, paper analysis, research gap identification, and hypothesis generation into one platform.
 
 
-## Academic search fallback (429 fix)
 
-Paper discovery tries OpenAlex first, then Crossref, then Semantic Scholar. If one provider is rate-limited or unavailable, the app moves to the next provider. If all providers fail (for example, DNS/internet access is blocked), the search page displays provider-specific failure details and the Flask terminal logs the traceback. No application can guarantee live search when all external providers are unreachable.
+## License
 
-IMPORTANT: Extract this ZIP into a NEW folder named `NEXORITHM_FIX_429` and run `python app.py` from that folder. Do not run an older extracted `NEXORITHM` folder or keep an older Flask process open.
-
-
-## Added modules (NEXORITHM PS13 extension)
-
-The existing application has been extended with three additional modules:
-
-- **Chat with Papers** (`/research-chat`): choose uploaded PDF text and/or academic search abstracts and ask source-grounded questions. Answers are prompted to cite source filenames/titles.
-- **Smart Paper Comparison** (`/compare-papers`): compare two or more selected sources across objectives, methods, datasets, assumptions, metrics, findings and limitations.
-- **Citation Metadata Check** (`/verify-citations`): submit references (one per line) and look for possible metadata matches in Crossref. A match is not a guarantee that the citation is fully correct or that the paper supports a claim.
-
-These additions reuse the existing login, database, Gemini configuration and visual theme. No existing database tables are removed or renamed. The new modules use the already-required `requests` dependency.
+This project is intended for educational and research purposes. Add an appropriate open-source license before permitting reuse and redistribution.
